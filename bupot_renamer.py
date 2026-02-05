@@ -18,9 +18,9 @@ def extract_bupot_info(pdf_bytes):
     try:
         reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
         page_text = reader.pages[0].extract_text()
-        page_text = page_text.replace('\n', ' ')
+        page_text = page_text.replace('\r', ' ').replace('\n', ' ')
 
-        nomor_bukti_match = re.search(r"NOMOR BUKTI PEMOTONGAN\s*([A-Z0-9]+)", page_text)
+        nomor_bukti_match = re.search(r"STATUS BUKTI PEMOTONGAN\s+([A-Z0-9]+)", page_text)
         nama_match = re.search(r"A\.2\s*Nama\s*:\s*([A-Za-z\s\.]+?)\s*A\.3", page_text)
         if not nama_match:
             nama_match = re.search(r"A\.2\s*Nama\s*:\s*([A-Za-z\s\.]+)", page_text)
